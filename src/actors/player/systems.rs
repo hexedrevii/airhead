@@ -5,8 +5,8 @@ use macroquad::{
 };
 
 use crate::{
+  actors::player::Player,
   common::{Motor, Velocity},
-  player::Player,
 };
 
 fn get_axis(positive: KeyCode, negative: KeyCode) -> i32 {

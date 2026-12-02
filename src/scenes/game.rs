@@ -2,9 +2,9 @@ use crate::common::step;
 use macroquad::prelude::*;
 
 use crate::{
+  actors::player,
   common::render,
   context::{GameContext, Transition},
-  player,
 };
 
 pub struct GameScene {

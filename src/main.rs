@@ -5,9 +5,9 @@ use crate::{
   scenes::{Scene, game::GameScene},
 };
 
+mod actors;
 mod common;
 mod context;
-mod player;
 mod scenes;
 
 const VIRTUAL_WIDTH: f32 = 320.0;
@@ -52,6 +52,9 @@ async fn main() {
         ..Default::default()
       },
     );
+
+    let fps = get_fps();
+    draw_text(format!("FPS: {fps}"), 2.0, 12.0, 20.0, GREEN);
 
     next_frame().await
   }
