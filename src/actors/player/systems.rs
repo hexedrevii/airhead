@@ -6,7 +6,7 @@ use macroquad::{
 };
 
 use crate::{
-  actors::{bullet, player::Player},
+  actors::{Team, bullet, player::Player},
   common::{Motor, Position, Velocity},
 };
 
@@ -60,7 +60,12 @@ pub fn shoot(world: &mut hecs::World) {
   for pos in world.query_mut::<&Position>().with::<&Player>() {
     if is_key_pressed(KeyCode::Enter) {
       let spawn = Vec2::new(pos.x + 12.0, pos.y + 4.0);
-      cmd.spawn(bullet::bundle(spawn, Vec2::new(1.0, 0.0), 400.0));
+      cmd.spawn(bullet::bundle(
+        spawn,
+        Vec2::new(1.0, 0.0),
+        400.0,
+        Team::Player,
+      ));
     }
   }
 

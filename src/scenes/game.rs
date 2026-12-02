@@ -1,6 +1,6 @@
 use crate::{
-  actors::bullet,
-  common::{step_mover, step_velocity},
+  actors::{Team, bullet},
+  common::{Colour, Drawable, Layer, Position, Rectangle, Visual, step_mover, step_velocity},
 };
 use macroquad::prelude::*;
 
@@ -20,16 +20,33 @@ impl GameScene {
 
     player::spawn(&mut world);
 
+    // Test enemy
+    world.spawn((
+      Position(Vec2::new(200.0, 100.0)),
+      Colour(RED),
+      Drawable {
+        visual: Visual::Rect {
+          size: Vec2::new(16.0, 16.0),
+        },
+      },
+      Rectangle {
+        width: 16.0,
+        height: 16.0,
+      },
+      Layer(2),
+      Team::Enemy,
+    ));
+
     Self { world }
   }
 
   pub fn tick(&mut self, _ctx: &mut GameContext) -> Transition {
     // Update
-
     player::movement(&mut self.world);
     player::shoot(&mut self.world);
 
-    bullet::bullet_system(&mut self.world);
+    bullet::lifetime(&mut self.world);
+    bullet::collision(&mut self.world);
 
     step_velocity(&mut self.world);
     step_mover(&mut self.world);
