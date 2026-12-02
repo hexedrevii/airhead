@@ -23,6 +23,8 @@ impl GameScene {
   pub fn tick(&mut self, _ctx: &mut GameContext) -> Transition {
     // Update
 
+    player::movement(&mut self.world);
+
     step(&mut self.world);
 
     // Draw

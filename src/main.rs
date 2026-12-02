@@ -48,6 +48,7 @@ async fn main() {
       WHITE,
       DrawTextureParams {
         dest_size: Some(Vec2::new(VIRTUAL_WIDTH * scale, VIRTUAL_HEIGHT * scale)),
+        flip_y: true,
         ..Default::default()
       },
     );
