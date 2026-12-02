@@ -1,12 +1,13 @@
+use hecs::CommandBuffer;
 use macroquad::{
-  input::{KeyCode, is_key_down},
+  input::{KeyCode, is_key_down, is_key_pressed},
   math::Vec2,
   time::get_frame_time,
 };
 
 use crate::{
-  actors::player::Player,
-  common::{Motor, Velocity},
+  actors::{bullet, player::Player},
+  common::{Motor, Position, Velocity},
 };
 
 fn get_axis(positive: KeyCode, negative: KeyCode) -> i32 {
@@ -51,4 +52,17 @@ pub fn movement(world: &mut hecs::World) {
 
     **vel = move_towards_vec2(**vel, direction * motor.speed, motor.acceleration * delta);
   }
+}
+
+pub fn shoot(world: &mut hecs::World) {
+  let mut cmd = CommandBuffer::new();
+
+  for pos in world.query_mut::<&Position>().with::<&Player>() {
+    if is_key_pressed(KeyCode::Enter) {
+      let spawn = Vec2::new(pos.x + 12.0, pos.y + 4.0);
+      cmd.spawn(bullet::bundle(spawn, Vec2::new(1.0, 0.0), 400.0));
+    }
+  }
+
+  cmd.run_on(world);
 }

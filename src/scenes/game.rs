@@ -1,4 +1,7 @@
-use crate::common::step;
+use crate::{
+  actors::bullet,
+  common::{step_mover, step_velocity},
+};
 use macroquad::prelude::*;
 
 use crate::{
@@ -24,8 +27,12 @@ impl GameScene {
     // Update
 
     player::movement(&mut self.world);
+    player::shoot(&mut self.world);
 
-    step(&mut self.world);
+    bullet::bullet_system(&mut self.world);
+
+    step_velocity(&mut self.world);
+    step_mover(&mut self.world);
 
     // Draw
     clear_background(BLACK);
