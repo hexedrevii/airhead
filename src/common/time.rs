@@ -56,10 +56,6 @@ impl Timer {
     }
   }
 
-  pub fn finished(&self) -> bool {
-    self.finished
-  }
-
   pub fn just_finished(&mut self) -> bool {
     self.times_finished > 0
   }

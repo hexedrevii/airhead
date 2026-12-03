@@ -7,7 +7,7 @@ use macroquad::{
 
 use crate::{
   actors::{Team, bullet, player::Player},
-  common::{Motor, Position, Velocity},
+  common::{Damage, Motor, Position, Velocity},
 };
 
 fn get_axis(positive: KeyCode, negative: KeyCode) -> i32 {
@@ -57,13 +57,14 @@ pub fn movement(world: &mut hecs::World) {
 pub fn shoot(world: &mut hecs::World) {
   let mut cmd = CommandBuffer::new();
 
-  for pos in world.query_mut::<&Position>().with::<&Player>() {
+  for (pos, dmg) in world.query_mut::<(&Position, &Damage)>().with::<&Player>() {
     if is_key_pressed(KeyCode::Enter) {
       let spawn = Vec2::new(pos.x + 12.0, pos.y + 4.0);
       cmd.spawn(bullet::bundle(
         spawn,
         Vec2::new(1.0, 0.0),
         400.0,
+        **dmg,
         Team::Player,
       ));
     }

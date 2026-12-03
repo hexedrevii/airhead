@@ -24,9 +24,13 @@ async fn main() {
     w: VIRTUAL_WIDTH,
     h: VIRTUAL_HEIGHT,
   });
+
   virt_cam.render_target = Some(render.clone());
 
-  let mut ctx = GameContext {};
+  let mut ctx = GameContext {
+    resolution: Vec2::new(VIRTUAL_WIDTH, VIRTUAL_HEIGHT),
+  };
+
   let mut scene = Scene::Game(GameScene::new());
 
   loop {

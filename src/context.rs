@@ -1,7 +1,10 @@
+use macroquad::math::Vec2;
+
 use crate::scenes::Scene;
 
-// Empty for now as we do not have any globals.
-pub struct GameContext {}
+pub struct GameContext {
+  pub resolution: Vec2,
+}
 
 pub enum Transition {
   None,
